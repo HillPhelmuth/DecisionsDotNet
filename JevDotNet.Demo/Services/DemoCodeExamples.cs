@@ -452,9 +452,12 @@ public static class DemoCodeExamples
 
         // Estimates and forecasts carry a distribution, not just a number.
         var tomorrow = response.GetEstimate<double>("next_day_water");
-        Console.WriteLine($"Tomorrow: {tomorrow.Median} L (P10 {tomorrow.P10}, P90 {tomorrow.P90})");
-        foreach (var day in response.GetForecast<double>("water_outlook").Steps ?? [])
-            Console.WriteLine($"  {day.Median} L (P10 {day.P10}, P90 {day.P90})");
+        Console.WriteLine($"Tomorrow: {tomorrow.Value} L (P10 {tomorrow.P10}, P90 {tomorrow.P90})");
+
+        // Value, P10, and P90 hold one entry per forecast step; per-step Steps details are optional.
+        var outlook = response.GetForecast<double>("water_outlook");
+        for (var day = 0; day < (outlook.Value?.Count ?? 0); day++)
+            Console.WriteLine($"  Day {day + 1}: {outlook.Value![day]} L (P10 {outlook.P10?[day]}, P90 {outlook.P90?[day]})");
         """;
 
     public const string CargoTag = """
