@@ -1,0 +1,21 @@
+.code-example { margin: .75rem 0 0; max-width: 100%; }
+.code-example summary { color: #277758; font-weight: 700; cursor: pointer; }
+.code-example pre {
+    margin: .75rem 0 0;
+    padding: 1rem;
+    border-radius: .65rem;
+    background: #172445;
+    color: #eef3ff;
+    font-size: .82rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+    tab-size: 4;
+}
+.code-example code {
+    color: inherit;
+    background: none;
+    padding: 0;
+    overflow-wrap: normal;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}

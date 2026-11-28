@@ -13,6 +13,7 @@
     <Using Include="Xunit" />
     <PackageReference Include="xunit.v3" Version="4.0.2" />
     <PackageReference Include="DecisionsDotNet.Testing" Version="1.1.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\JevDotNet.Demo\JevDotNet.Demo.csproj" />
