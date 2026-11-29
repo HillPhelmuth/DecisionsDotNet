@@ -20,7 +20,7 @@ public static class LaneDecision
         Lanes: Lane 1 is left, lane 2 is center, lane 3 is right. You can cross intermediate lanes.
         Obstacles:\n {string.Join("\n- ", snapshot.Obstacles.Select(o => $"(lane {o.Lane}, time to collision {Math.Round(o.TimeToCollisionMs) + 20} ms)"))}
 
-        Goal: Avoid collisions with obstacles. Prefer staying in the current lane when it has no obstacles. The road keeps moving while you decide.
+        Goal: Avoid collisions with obstacles. Prefer staying in the current lane when it has no obstacles. Moving directly between lanes 1 and 3 can collide with nearby obstacles in lane 2. The road keeps moving while you decide.
         """;
 
     /// <summary>One choice among the <see cref="Lane"/> members. The SDK rejects labels it did not offer and invalid probabilities.</summary>

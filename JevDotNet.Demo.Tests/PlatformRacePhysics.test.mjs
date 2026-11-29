@@ -21,7 +21,7 @@ test("a delayed reply costs bounces while the other dog progresses to a win", ()
         for (const reply of hops.splice(0)) {
             const { hop, due } = reply;
             if (due > tick) hops.push(reply);
-            else assert.equal(game.queue(hop.racer, hop.id, hop.options[0].id), true);
+            else assert.equal(game.queue(hop.racer, hop.id, hop.options.at(-1).id), true);
         }
         game.advance(step);
     }
@@ -49,24 +49,47 @@ test("the model is never offered a stay, a platform above the apex, or a jump to
     assert.equal(game.queue(1, hops[1].id, 2), false);
 });
 
-test("both choices lead to the promised platform from every rung, including edge landings", () => {
+test("every rung offers multiple choices that land as promised, including from platform edges", () => {
     const tower = makeTower();
     for (const origin of tower.filter(p => p.y < 5000)) {
         for (const offset of [-45, 0, 45]) {
-            for (const optionIndex of [0, 1]) {
-                const hops = [];
-                const game = new RacePhysics(1, 500, hop => hops.push(hop), tower);
-                const dog = game.dogs[0];
-                Object.assign(dog, { origin, x: (origin.x + offset + 400) % 400, y: origin.y });
+            let hop;
+            const game = new RacePhysics(1, 500, request => { hop = request; }, tower);
+            const dog = game.dogs[0];
+            const start = { origin, x: (origin.x + offset + 400) % 400, y: origin.y, vy: dog.vy, score: 0 };
+            Object.assign(dog, start);
+            game.request(dog);
+            assert.ok(hop?.options.length >= 2 && hop.options.length <= 5, `choices from P${origin.id}, offset ${offset}`);
+            for (const option of hop.options) {
+                Object.assign(dog, start);
                 game.request(dog);
-                const hop = hops[0];
-                assert.equal(hop?.options.length, 2, `choices from P${origin.id}, offset ${offset}`);
-                const target = hop.options[optionIndex].id;
-                assert.equal(game.queue(0, hop.id, target), true);
+                assert.equal(game.queue(0, hop.id, option.id), true);
                 for (let i = 0; i < 240 && dog.origin === origin; i++) game.advance(step);
-                assert.equal(dog.origin.id, target, `P${origin.id} to P${target}, offset ${offset}`);
+                assert.equal(dog.origin.id, option.id, `P${origin.id} to P${option.id}, offset ${offset}`);
                 assert.equal(dog.misses, 0);
             }
         }
     }
+});
+
+test("the denser tower offers more choices and rarely puts the best climb directly overhead", () => {
+    const tower = makeTower();
+    const origins = tower.filter(p => p.y < 5000);
+    let choiceCount = 0;
+    let overheadCount = 0;
+    let options;
+    const game = new RacePhysics(1, 500, hop => { options = hop.options; }, tower);
+    const dog = game.dogs[0];
+
+    for (const origin of origins) {
+        Object.assign(dog, { origin, x: origin.x });
+        game.request(dog);
+        choiceCount += options.length;
+        const bestClimb = Math.max(...options.map(option => option.climb));
+        // Use the landing radius and include nearly as high choices a racer might prefer.
+        if (options.some(option => option.climb >= bestClimb - 10 && Math.abs(option.horizontal) <= 45)) overheadCount++;
+    }
+
+    assert.ok(choiceCount / origins.length >= 3, `averaged ${choiceCount / origins.length} choices`);
+    assert.ok(overheadCount / origins.length <= 0.1, `near-best overhead climbs at ${overheadCount} of ${origins.length} rungs`);
 });

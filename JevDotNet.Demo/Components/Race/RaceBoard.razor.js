@@ -22,16 +22,22 @@ export function makeTower(seed = 1977) {
         return seed / 4294967296;
     };
     const tower = [{ id: 0, x: width / 2, y: 0, bone: false }];
-    while (tower.at(-1).y < 5300) {
-        const previous = tower.at(-1);
+    let x = width / 2;
+    let y = 0;
+    let direction = random() < 0.5 ? -1 : 1;
+    while (y < 5300) {
+        // Keep most two-tier jumps moving sideways, with occasional changes in direction.
+        if (random() < 0.04) direction *= -1;
+        x = wrap(x + direction * (43 + Math.floor(random() * 15)));
+        y += 69 + Math.floor(random() * 11);
+
+        const otherX = wrap(x + 180 + Math.floor(random() * 41));
+        const [lowerX, upperX] = random() < 0.5 ? [x, otherX] : [otherX, x];
         const id = tower.length;
-        const direction = random() < 0.5 ? -1 : 1;
-        tower.push({
-            id,
-            x: wrap(previous.x + direction * (60 + Math.floor(random() * 46))),
-            y: previous.y + 70 + Math.floor(random() * 14),
-            bone: id % 4 === 0
-        });
+        tower.push(
+            { id, x: lowerX, y, bone: false },
+            { id: id + 1, x: upperX, y: y + 12, bone: (id + 1) % 4 === 0 }
+        );
     }
     return tower;
 }
