@@ -124,6 +124,7 @@
 
         <section class="chase-details">
             <details><summary>How it works</summary><p>The runner moves locally. For each chaser turn, the server describes both positions, the walls, and the shortest path after every legal move. The selected model picks one move through OpenRouter.</p><p>Start begins repeated live requests. Pause or leave this page to stop. Each round is limited to @ChaseGame.MaxChaserMoves chaser moves. The displayed decision rate averages completed turns with the 400 ms pacing and excludes pauses. Reset to change models.</p></details>
+            <CodeExample Code="@DemoCodeExamples.ChaseGame" />
             @if (LastRequest is not null)
             {
                 <details><summary>Last request JSON</summary><pre>@JsonSerializer.Serialize(LastRequest, PrettyJson)</pre></details>

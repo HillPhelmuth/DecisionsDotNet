@@ -1,0 +1,13 @@
+@* A collapsed "View C# example" panel. Snippets live in DemoCodeExamples, where a test compiles each one against the published packages. *@
+<details class="code-example">
+    <summary>@Summary</summary>
+    <pre><code>@Code</code></pre>
+</details>
+
+@code {
+    /// <summary>The C# source to show.</summary>
+    [Parameter, EditorRequired] public string Code { get; set; } = "";
+
+    /// <summary>The summary text that expands the example.</summary>
+    [Parameter] public string Summary { get; set; } = "View C# example";
+}

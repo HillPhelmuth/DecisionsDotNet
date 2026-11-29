@@ -23,8 +23,6 @@
 .race-explainer { margin: 1.25rem 0; max-width: 56rem; }
 .race-explainer h2 { font-size: 1.3rem; }
 .race-explainer p { max-width: 70ch; }
-.race-explainer summary { color: #277758; font-weight: 700; cursor: pointer; }
-.race-explainer pre { margin: .75rem 0 0; padding: 1rem; border-radius: .65rem; background: #172445; color: #eef3ff; }
 
 @media (max-width: 920px) {
     .race-layout { grid-template-columns: minmax(0, 1fr); }

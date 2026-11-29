@@ -182,6 +182,7 @@
                 <p>The garden runs on the server at about five ticks a second. In corridors and corners a moth has only one way on, so it only needs a decision at junctions. As soon as a moth's next junction is known, the page asks the selected model which way to turn there, with one choice per open passage and how far the firefly would be after each.</p>
                 <p>Each moth has its own temper in the prompt: Dusk stalks, Ember ambushes ahead of you, Haze drifts between waypoints, and Pip pincers you from the side opposite Dusk. The game never waits for the model. If a moth reaches its junction before the answer arrives, it turns on reflex toward the same goal and the late answer is dropped. At most one request per moth is in flight, and one game is capped at @Director.MaxRequests requests.</p>
             </details>
+            <CodeExample Code="@DemoCodeExamples.MothGarden" />
             @if (LastRequest is not null)
             {
                 <details><summary>Last request JSON</summary><pre>@JsonSerializer.Serialize(LastRequest, PrettyJson)</pre></details>

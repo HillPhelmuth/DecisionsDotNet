@@ -14,23 +14,6 @@ public partial class PlatformRace
     private const string Clef = "cloudflare/clef";
     private const string ReadyMessage = "Ready to race.";
 
-    private const string CodeExample = """
-        using DecisionsDotNet;
-
-        using var client = OpenRouterDecisionsClient.FromEnvironment();
-        var request = DecisionsRequest.Create(DecisionsValue.FromObject(new
-        {
-            your_score = 0, opponent_score = 0, goal_score = 500
-        }))
-        .Choice("next_hop", "Both platforms are reachable. Pick the better climb.",
-            ("p1", DecisionsValue.FromObject(new { climb_px = 78, horizontal_px = -94 })),
-            ("p2", DecisionsValue.FromObject(new { climb_px = 156, horizontal_px = 53 })))
-        .Build("typesafe/jev-1.14");
-
-        var reply = await client.EvaluateAsync(request);
-        var target = reply.GetAnswer<ChoiceAnswer>("next_hop").Choice;
-        """;
-
     [Inject] private PlatformRaceDecisions Decisions { get; set; } = default!;
     [Inject] private ILogger<PlatformRace> Logger { get; set; } = default!;
     private IReadOnlyList<OpenRouterDecisionsModel> models = [];

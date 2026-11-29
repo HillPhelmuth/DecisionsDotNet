@@ -1621,3 +1621,6 @@ h1, h2, h3 {
         padding: 12px
     }
 }
+
+/* Bottom-of-page "View C# example" panel (Components/CodeExample.razor). */
+.code-example-section { margin: 1.5rem 0 0; max-width: 64rem; }
